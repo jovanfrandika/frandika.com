@@ -1,0 +1,16 @@
+{
+	"name": "frandika.com",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@9.15.9",
+	"scripts": {
+		"dev": "wrangler dev --port 5180",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"test": "node --test test/*.test.js"
+	},
+	"devDependencies": {
+		"prettier": "3.10.3",
+		"wrangler": "4.177.0"
+	}
+}

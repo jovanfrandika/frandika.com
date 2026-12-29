@@ -1,0 +1,130 @@
+@font-face {
+	font-family: 'Instrument Serif';
+	src: url('/instrument-serif.woff2') format('woff2');
+	font-display: swap;
+}
+
+/* The same paper and ink as jovan.frandika.com. */
+:root {
+	--paper: #f3f2ee;
+	--ink: #111110;
+	--muted: #6d6c67;
+	--rule: rgba(17, 17, 16, 0.14);
+	--serif: 'Instrument Serif', 'Times New Roman', Times, serif;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	background: var(--paper);
+	color: var(--ink);
+	font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.door {
+	display: block;
+	width: 100%;
+	height: 44vh;
+	height: 44svh;
+	background: var(--ink);
+}
+
+main {
+	padding: 1.75rem max(1.25rem, env(safe-area-inset-right)) 3rem
+		max(1.25rem, env(safe-area-inset-left));
+}
+
+h1 {
+	font: 400 clamp(3.6rem, 9vw, 7rem) / 0.92 var(--serif);
+	letter-spacing: -0.02em;
+}
+
+header p {
+	margin-top: 0.75rem;
+	color: var(--muted);
+}
+
+nav {
+	margin-top: 1.75rem;
+}
+
+ul {
+	list-style: none;
+	padding: 0;
+	border-top: 2px solid var(--ink);
+}
+
+li {
+	border-bottom: 1px solid var(--rule);
+}
+
+a {
+	display: grid;
+	gap: 0.2rem;
+	padding: 0.8rem 0;
+	color: inherit;
+	text-decoration: none;
+	transition: padding-left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.name {
+	font: 400 1.8rem / 1.05 var(--serif);
+}
+
+.what {
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.4;
+}
+
+.what i {
+	margin-left: 0.35rem;
+	padding: 0.1rem 0.45rem;
+	border-radius: 99px;
+	background: var(--ink);
+	color: var(--paper);
+	font-size: 0.6rem;
+	font-style: normal;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+@media (hover: hover) {
+	a:hover {
+		padding-left: 0.75rem;
+	}
+}
+
+@media (min-width: 860px) {
+	.door {
+		position: fixed;
+		inset: 0 0 0 auto;
+		width: 50%;
+		height: 100%;
+	}
+
+	main {
+		width: 50%;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 3rem clamp(2rem, 5vw, 5rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a {
+		transition: none;
+	}
+}

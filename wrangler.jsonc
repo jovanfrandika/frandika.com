@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "frandika-com",
+	// Pinned so CI doesn't need an account-listing permission on the API token.
+	"account_id": "91281a0ead04712425d78027b91e76b4",
+	"compatibility_date": "2026-11-29",
+	// Only files, no Worker code.
+	"assets": { "directory": "site", "not_found_handling": "404-page" },
+	// wrangler creates the DNS record and the certificate itself.
+	"routes": [{ "pattern": "frandika.com", "custom_domain": true }],
+	"workers_dev": false
+}
